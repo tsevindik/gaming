@@ -1,0 +1,539 @@
+=== 0. SOFTWARE VERSIONS & REPRODUCIBILITY ===
+Python 3.15.1 | NumPy 2.5.5 | SciPy 1.18.1 | Pandas 3.1.2 | Statsmodels 0.15.0 | Seed = 2026
+
+=== 1. DATA INGESTION & TRANSPARENT CLEANING ===
+Source file: Raw anonymized SPSS survey dataset (N = 626, raw vars = 48)
+  Cleaned yas: recoded blank/out-of-range {0.0: 1, 14.0: 1} -> NA
+  Cleaned fakulte (excluding 0, 2[n=1], 15): recoded blank/out-of-range {0.0: 1, 15.0: 1, 2.0: 1} -> NA
+  Cleaned sinif: recoded blank/out-of-range {0.0: 1, 15.0: 1} -> NA
+  Cleaned transkript: recoded blank/out-of-range {0.0: 23, 5.0: 3, 6.0: 2} -> NA
+  Cleaned aile_geliri: recoded blank/out-of-range {0.0: 39} -> NA
+  Cleaned bilg_var_mi: recoded blank/out-of-range {0.0: 3, 3.0: 1} -> NA
+  Cleaned int_bag_var_mi: recoded blank/out-of-range {0.0: 4, 3.0: 2} -> NA
+  Cleaned ev: recoded blank/out-of-range {0.0: 73, 4.0: 1} -> NA
+  Cleaned okul: recoded blank/out-of-range {0.0: 223, 4.0: 1} -> NA
+  Cleaned internetcafe: recoded blank/out-of-range {0.0: 255, 4.0: 1} -> NA
+  Cleaned int_gunluk_bag_sikligi: recoded blank/out-of-range {0.0: 12} -> NA
+  Cleaned gunluk_ort_oyun_saati: recoded blank/out-of-range {0.0: 35} -> NA
+  Cleaned savas_oyunu: recoded blank/out-of-range {2.0: 2} -> NA
+  Cleaned futbol_oyunu: recoded blank/out-of-range {2.0: 1} -> NA
+  Cleaned diger: recoded blank/out-of-range {3.0: 2, 4.0: 1} -> NA
+  Cleaned dilimi_gelistirmek_icin: recoded blank/out-of-range {0.0: 227} -> NA
+  Cleaned eglenmek_icin: recoded blank/out-of-range {0.0: 105} -> NA
+  Cleaned ticari_amacli: recoded blank/out-of-range {0.0: 257} -> NA
+  Cleaned zihinsel_beceri_gelisimi_icin: recoded blank/out-of-range {0.0: 200} -> NA
+  Cleaned yeni_insanlar_tanimak_icin: recoded blank/out-of-range {0.0: 254} -> NA
+  Cleaned kafami_dagıtmak_icin: recoded blank/out-of-range {0.0: 134} -> NA
+  Cleaned s1: recoded blank/out-of-range {4.0: 2} -> NA
+  Cleaned s2: recoded blank/out-of-range {0.0: 2} -> NA
+  Cleaned s3: recoded blank/out-of-range {0.0: 2} -> NA
+  Cleaned s4: recoded blank/out-of-range {0.0: 2} -> NA
+  Cleaned s5: recoded blank/out-of-range {0.0: 4} -> NA
+  Cleaned s6: recoded blank/out-of-range {0.0: 4} -> NA
+  Cleaned s7: recoded blank/out-of-range {0.0: 3} -> NA
+  Cleaned s9: recoded blank/out-of-range {0.0: 2} -> NA
+  Cleaned s10: recoded blank/out-of-range {0.0: 1} -> NA
+  Cleaned s11: recoded blank/out-of-range {0.0: 1} -> NA
+  Cleaned s12: recoded blank/out-of-range {0.0: 1} -> NA
+  Cleaned s13: recoded blank/out-of-range {0.0: 4} -> NA
+  Cleaned s14: recoded blank/out-of-range {0.0: 2} -> NA
+  Cleaned s15: recoded blank/out-of-range {0.0: 2} -> NA
+  Cleaned s16: recoded blank/out-of-range {0.0: 7} -> NA
+  Cleaned s17: recoded blank/out-of-range {0.0: 2} -> NA
+  Cleaned s18: recoded blank/out-of-range {0.0: 4} -> NA
+  Cleaned s19: recoded blank/out-of-range {0.0: 4, 33.0: 1} -> NA
+  Cleaned s20: recoded blank/out-of-range {0.0: 3} -> NA
+  Cleaned s21: recoded blank/out-of-range {0.0: 2} -> NA
+Saved anonymized clean CSV: data_clean_2026.csv (rows=626, cols=81, complete S1-S21=598, active_gamer=608)
+
+=== 2. DESCRIPTIVE PROFILES (N = 626) ===
+Active Gamer Subsample: n=608 (97.1%) [endorsed >=1 genre: 589, ranked >=1 motive: 587, gamed >=3h: 47; probable non-gamers (no genre/motive & 0-2h/missing): n=18]
+  sex_male           (n=626): Female: 351 (56.1%) | Male: 275 (43.9%)
+  age_group          (n=624): <= 19: 91 (14.6%) | 20-24: 517 (82.9%) | 25-29: 14 (2.2%) | 30+: 2 (0.3%)
+  faculty_group      (n=623): Code 1: 39 (6.3%) | Code 3: 204 (32.7%) | Code 4: 168 (27.0%) | Code 5: 86 (13.8%) | Code 6: 126 (20.2%)
+  grade_year         (n=624): Year 1: 229 (36.7%) | Year 2: 110 (17.6%) | Year 3: 162 (26.0%) | Year 4: 118 (18.9%) | Year 5: 5 (0.8%)
+  gpa_ord            (n=598): 0-0.99: 13 (2.2%) | 1.00-1.99: 62 (10.4%) | 2.00-2.99: 392 (65.6%) | 3.00-4.00: 131 (21.9%)
+  income_usd         (n=587): <= $600: 38 (6.5%) | $601-1,100: 92 (15.7%) | $1,101-1,600: 163 (27.8%) | $1,601-2,100: 132 (22.5%) | >= $2,101: 162 (27.6%)
+  computer_own       (n=622): No: 38 (6.1%) | Yes: 584 (93.9%)
+  home_internet      (n=620): No: 104 (16.8%) | Yes: 516 (83.2%)
+  daily_internet_ord (n=614): 0-2 h: 321 (52.3%) | 3-5 h: 192 (31.3%) | 6-8 h: 62 (10.1%) | >8 h: 39 (6.4%)
+  daily_gaming_ord   (n=591): 0-2 h: 544 (92.0%) | 3-5 h: 35 (5.9%) | 6-8 h: 4 (0.7%) | >=8 h: 8 (1.4%)
+  Active gamers valid daily_gaming_ord (n=579): >=3h = 47 (8.1%), >=6h = 12 (2.1%)
+
+  4x4 Cross-Tabulation: Daily Internet Use (rows 1..4) x Daily Gaming Use (cols 1..4):
+    daily_gaming_ord    1.0  2.0  3.0  4.0  All
+    daily_internet_ord                         
+    1.0                 287    2    2    1  292
+    2.0                 178   10    0    0  188
+    3.0                  46   13    2    1   62
+    4.0                  24    9    0    6   39
+    All                 535   34    4    8  581
+  Cases reporting gaming bracket > internet bracket (potential questionnaire ambiguity/reporting noise): n = 6
+
+  Descriptive Profile of High-Exposure Subgroup (>=6 h/day, n=12): 11 male, 1 female; 4 in 6-8h, 8 in >=8h; 9 internet >=6h, 3 internet 0-2h; Academic M=2.37, Control M=2.22
+
+  Access Locations (Rank 1 / Any Rank 1-3, N=626):
+    Home           : Rank1 = 489 (78.1%), Ranked 1-3 = 552 (88.2%)
+    School         : Rank1 = 72 (11.5%), Ranked 1-3 = 402 (64.2%)
+    Internet Cafe  : Rank1 = 66 (10.5%), Ranked 1-3 = 370 (59.1%)
+  Game Genres (Endorsed = 1):
+    genre_strategy      : 230 / 626 (36.7%)
+    genre_skill_puzzle  : 206 / 626 (32.9%)
+    genre_racing        : 157 / 626 (25.1%)
+    genre_sports        : 147 / 625 (23.5%)
+    genre_war_shooting  : 125 / 624 (20.0%)
+    genre_adventure     : 113 / 626 (18.1%)
+    genre_other         : 80 / 623 (12.8%)
+  Gaming Motivations (Sorted by Mean Rank among ranked respondents):
+    mot_entertainment_rank   (n=521): Rank1=310 (49.5% total; 59.5% valid), Top2=422 (67.4% total; 81.0% valid), MeanRank=1.76
+    mot_stress_relief_rank   (n=492): Rank1=122 (19.5% total; 24.8% valid), Top2=317 (50.6% total; 64.4% valid), MeanRank=2.43
+    mot_cognitive_rank       (n=426): Rank1= 74 (11.8% total; 17.4% valid), Top2=157 (25.1% total; 36.9% valid), MeanRank=2.92
+    mot_language_rank        (n=399): Rank1= 49 ( 7.8% total; 12.3% valid), Top2= 98 (15.7% total; 24.6% valid), MeanRank=3.41
+    mot_social_rank          (n=372): Rank1= 12 ( 1.9% total;  3.2% valid), Top2= 36 ( 5.8% total;  9.7% valid), MeanRank=4.44
+    mot_commercial_rank      (n=369): Rank1= 21 ( 3.4% total;  5.7% valid), Top2= 29 ( 4.6% total;  7.9% valid), MeanRank=5.15
+
+=== 3. GROUP COMPARISONS (FULL SAMPLE & ACTIVE-GAMER SUBSAMPLE) ===
+
+  --- [Full Sample N=626] Outcome: Ordinal Daily Gaming Intensity ---
+  Sex: Male (n=262, >=3h=35 [13.4%], >=6h=11 [4.2%]) vs Female (n=329, >=3h=12 [3.6%], >=6h=1 [0.3%])
+    Mann-Whitney U=47331, p=1.209e-05, rank-biserial r_rb=0.098 | Fisher 2x2 (>=3h): OR=4.07, p=2.17e-05 | 3-cat chi2(2, N=591)=20.72, MC-p=0.0002, V=0.187 | 4-cat MC-p=0.0002
+  Faculty (N=589): KW H=3.95, p=0.4131, eta2_H=0.000, eps2=0.007 | 3-cat MC-p=0.7996 | pairs=[]
+  GPA Bracket (N=568): KW H=16.51, p=0.0008926, eta2_H=0.024, eps2=0.029 | 3-cat MC-p=0.004999 | pairs=['1 vs 3 (p_bonf=0.0011)', '1 vs 4 (p_bonf=0.0039)']
+  Family Income (USD) (N=556): KW H=8.92, p=0.0631, eta2_H=0.009, eps2=0.016 | 3-cat MC-p=0.1224 | pairs=[]
+
+  --- [Full Sample N=626] Outcome: General Negative Consequences (S5-S21) ---
+  Sex: M=1.53 (0.52) vs F=1.37 (0.49) | U=57849, p=1.673e-05, r_rb=0.199, t=3.85, d=0.31
+  Faculty       (N=623): H=6.58 (p=0.1598, eta2_H=0.004, eps2=0.011) | F=3.17 (p=0.01353)
+  GPA Bracket   (N=598): H=2.96 (p=0.3981, eta2_H=0.000, eps2=0.005) | F=1.42 (p=0.2354)
+  Family Income (USD) (N=587): H=0.82 (p=0.9362, eta2_H=0.000, eps2=0.001) | F=0.60 (p=0.6655)
+
+  --- [Full Sample N=626] Outcome: Benign Emotional Engagement (S1-S2) ---
+  Sex: M=2.09 (0.76) vs F=1.97 (0.74) | U=52942, p=0.03289, r_rb=0.097, t=2.06, d=0.17
+  Faculty       (N=623): H=3.88 (p=0.423, eta2_H=0.000, eps2=0.006) | F=0.96 (p=0.4286)
+  GPA Bracket   (N=598): H=1.79 (p=0.6165, eta2_H=0.000, eps2=0.003) | F=0.58 (p=0.626)
+  Family Income (USD) (N=587): H=3.77 (p=0.4382, eta2_H=0.000, eps2=0.006) | F=0.95 (p=0.4321)
+
+  --- [Full Sample N=626] Outcome: Time-Free Negative Consequences (13 items) ---
+  Sex: M=1.52 (0.52) vs F=1.36 (0.49) | U=57850, p=1.511e-05, r_rb=0.199, t=3.88, d=0.31
+  Faculty       (N=623): H=8.60 (p=0.07189, eta2_H=0.007, eps2=0.014) | F=3.57 (p=0.006913)
+  GPA Bracket   (N=598): H=2.76 (p=0.4303, eta2_H=0.000, eps2=0.005) | F=1.35 (p=0.2576)
+  Family Income (USD) (N=587): H=2.29 (p=0.6828, eta2_H=0.000, eps2=0.004) | F=0.90 (p=0.4642)
+
+  --- [Full Sample N=626] Outcome: F1_Emotional ---
+  Sex: M=1.86 (0.59) vs F=1.73 (0.55) | U=54898, p=0.002854, r_rb=0.137, t=2.93, d=0.24
+  Faculty       (N=623): H=6.73 (p=0.1509, eta2_H=0.004, eps2=0.011) | F=1.63 (p=0.1662)
+  GPA Bracket   (N=598): H=1.07 (p=0.7847, eta2_H=0.000, eps2=0.002) | F=0.63 (p=0.5945)
+  Family Income (USD) (N=587): H=3.16 (p=0.5318, eta2_H=0.000, eps2=0.005) | F=0.79 (p=0.5288)
+
+  --- [Full Sample N=626] Outcome: F2_Physical ---
+  Sex: M=1.55 (0.59) vs F=1.40 (0.55) | U=55656, p=0.0005354, r_rb=0.153, t=3.17, d=0.26
+  Faculty       (N=623): H=9.25 (p=0.05523, eta2_H=0.008, eps2=0.015) | F=2.65 (p=0.03236)
+  GPA Bracket   (N=598): H=0.96 (p=0.8104, eta2_H=0.000, eps2=0.002) | F=0.24 (p=0.87)
+  Family Income (USD) (N=587): H=6.44 (p=0.1687, eta2_H=0.004, eps2=0.011) | F=1.42 (p=0.2252)
+
+  --- [Full Sample N=626] Outcome: F3_Academic ---
+  Sex: M=1.51 (0.65) vs F=1.30 (0.55) | U=57732, p=2.453e-06, r_rb=0.196, t=4.29, d=0.35
+  Faculty       (N=623): H=11.38 (p=0.0226, eta2_H=0.012, eps2=0.018) | F=3.63 (p=0.006172)
+  GPA Bracket   (N=598): H=8.16 (p=0.04288, eta2_H=0.009, eps2=0.014) | F=3.93 (p=0.008492)
+  Family Income (USD) (N=587): H=1.58 (p=0.812, eta2_H=0.000, eps2=0.003) | F=1.20 (p=0.3078)
+
+  --- [Full Sample N=626] Outcome: F4_Control ---
+  Sex: M=1.59 (0.57) vs F=1.47 (0.56) | U=53994, p=0.006798, r_rb=0.122, t=2.52, d=0.20
+  Faculty       (N=622): H=4.28 (p=0.3692, eta2_H=0.000, eps2=0.007) | F=1.80 (p=0.128)
+  GPA Bracket   (N=597): H=3.60 (p=0.3081, eta2_H=0.001, eps2=0.006) | F=1.04 (p=0.3729)
+  Family Income (USD) (N=586): H=1.54 (p=0.8195, eta2_H=0.000, eps2=0.003) | F=0.19 (p=0.9451)
+
+  --- [Full Sample N=626] Outcome: F5_Social ---
+  Sex: M=1.45 (0.59) vs F=1.29 (0.55) | U=56740, p=7.372e-06, r_rb=0.182, t=3.44, d=0.28
+  Faculty       (N=621): H=13.70 (p=0.008321, eta2_H=0.016, eps2=0.022) | F=3.37 (p=0.009588)
+  GPA Bracket   (N=597): H=2.42 (p=0.49, eta2_H=0.000, eps2=0.004) | F=0.29 (p=0.8337)
+  Family Income (USD) (N=585): H=2.06 (p=0.725, eta2_H=0.000, eps2=0.004) | F=0.32 (p=0.8661)
+
+  --- [Full Sample N=626] Outcome: Total S1-S21 (Reference) ---
+  Sex: M=1.59 (0.48) vs F=1.44 (0.45) | U=57897, p=1.74e-05, r_rb=0.200, t=4.01, d=0.33
+  Faculty       (N=623): H=9.01 (p=0.06092, eta2_H=0.008, eps2=0.014) | F=3.29 (p=0.01107)
+  GPA Bracket   (N=598): H=2.80 (p=0.4236, eta2_H=0.000, eps2=0.005) | F=1.40 (p=0.2428)
+  Family Income (USD) (N=587): H=1.22 (p=0.8746, eta2_H=0.000, eps2=0.002) | F=0.53 (p=0.7165)
+
+  --- [Active Gamers n=608] Outcome: Ordinal Daily Gaming Intensity ---
+  Sex: Male (n=255, >=3h=35 [13.7%], >=6h=11 [4.3%]) vs Female (n=324, >=3h=12 [3.7%], >=6h=1 [0.3%])
+    Mann-Whitney U=45496, p=9.63e-06, rank-biserial r_rb=0.101 | Fisher 2x2 (>=3h): OR=4.14, p=1.244e-05 | 3-cat chi2(2, N=579)=21.15, MC-p=0.0002, V=0.191 | 4-cat MC-p=0.0002
+  Faculty (N=577): KW H=3.94, p=0.4137, eta2_H=0.000, eps2=0.007 | 3-cat MC-p=0.7998 | pairs=[]
+  GPA Bracket (N=556): KW H=16.49, p=0.0009001, eta2_H=0.024, eps2=0.030 | 3-cat MC-p=0.004199 | pairs=['1 vs 3 (p_bonf=0.0013)', '1 vs 4 (p_bonf=0.0044)']
+  Family Income (USD) (N=545): KW H=8.95, p=0.06224, eta2_H=0.009, eps2=0.016 | 3-cat MC-p=0.1162 | pairs=[]
+
+  --- [Active Gamers n=608] Outcome: General Negative Consequences (S5-S21) ---
+  Sex: M=1.53 (0.51) vs F=1.38 (0.49) | U=54452, p=2.628e-05, r_rb=0.197, t=3.70, d=0.30
+  Faculty       (N=605): H=7.32 (p=0.1198, eta2_H=0.006, eps2=0.012) | F=3.45 (p=0.008465)
+  GPA Bracket   (N=580): H=2.90 (p=0.4075, eta2_H=0.000, eps2=0.005) | F=1.28 (p=0.2818)
+  Family Income (USD) (N=571): H=1.51 (p=0.8248, eta2_H=0.000, eps2=0.003) | F=0.75 (p=0.5569)
+
+  --- [Active Gamers n=608] Outcome: Benign Emotional Engagement (S1-S2) ---
+  Sex: M=2.12 (0.75) vs F=1.99 (0.73) | U=49972, p=0.03262, r_rb=0.099, t=2.06, d=0.17
+  Faculty       (N=605): H=3.59 (p=0.465, eta2_H=0.000, eps2=0.006) | F=0.85 (p=0.4925)
+  GPA Bracket   (N=580): H=1.38 (p=0.7093, eta2_H=0.000, eps2=0.002) | F=0.47 (p=0.7027)
+  Family Income (USD) (N=571): H=2.32 (p=0.678, eta2_H=0.000, eps2=0.004) | F=0.56 (p=0.6949)
+
+  --- [Active Gamers n=608] Outcome: Time-Free Negative Consequences (13 items) ---
+  Sex: M=1.52 (0.51) vs F=1.37 (0.49) | U=54472, p=2.303e-05, r_rb=0.198, t=3.74, d=0.31
+  Faculty       (N=605): H=9.16 (p=0.05723, eta2_H=0.009, eps2=0.015) | F=3.82 (p=0.004433)
+  GPA Bracket   (N=580): H=2.75 (p=0.432, eta2_H=0.000, eps2=0.005) | F=1.22 (p=0.3033)
+  Family Income (USD) (N=571): H=3.20 (p=0.5257, eta2_H=0.000, eps2=0.006) | F=1.09 (p=0.3606)
+
+  --- [Active Gamers n=608] Outcome: F1_Emotional ---
+  Sex: M=1.88 (0.58) vs F=1.75 (0.55) | U=51704, p=0.003494, r_rb=0.137, t=2.86, d=0.24
+  Faculty       (N=605): H=6.55 (p=0.1614, eta2_H=0.004, eps2=0.011) | F=1.59 (p=0.175)
+  GPA Bracket   (N=580): H=0.85 (p=0.8369, eta2_H=0.000, eps2=0.001) | F=0.54 (p=0.6542)
+  Family Income (USD) (N=571): H=2.63 (p=0.6222, eta2_H=0.000, eps2=0.005) | F=0.72 (p=0.5754)
+
+  --- [Active Gamers n=608] Outcome: F2_Physical ---
+  Sex: M=1.55 (0.59) vs F=1.41 (0.56) | U=52172, p=0.001098, r_rb=0.147, t=2.96, d=0.24
+  Faculty       (N=605): H=10.51 (p=0.03273, eta2_H=0.011, eps2=0.017) | F=2.90 (p=0.02148)
+  GPA Bracket   (N=580): H=0.92 (p=0.8201, eta2_H=0.000, eps2=0.002) | F=0.22 (p=0.8839)
+  Family Income (USD) (N=571): H=7.90 (p=0.09547, eta2_H=0.007, eps2=0.014) | F=1.69 (p=0.1519)
+
+  --- [Active Gamers n=608] Outcome: F3_Academic ---
+  Sex: M=1.51 (0.65) vs F=1.30 (0.55) | U=54165, p=6.867e-06, r_rb=0.191, t=4.11, d=0.34
+  Faculty       (N=605): H=12.05 (p=0.01701, eta2_H=0.013, eps2=0.020) | F=3.93 (p=0.003724)
+  GPA Bracket   (N=580): H=7.77 (p=0.05101, eta2_H=0.008, eps2=0.013) | F=3.69 (p=0.01184)
+  Family Income (USD) (N=571): H=2.07 (p=0.7221, eta2_H=0.000, eps2=0.004) | F=1.32 (p=0.2596)
+
+  --- [Active Gamers n=608] Outcome: F4_Control ---
+  Sex: M=1.60 (0.57) vs F=1.48 (0.56) | U=50912, p=0.007554, r_rb=0.123, t=2.43, d=0.20
+  Faculty       (N=604): H=5.00 (p=0.2869, eta2_H=0.002, eps2=0.008) | F=2.02 (p=0.09051)
+  GPA Bracket   (N=579): H=3.33 (p=0.3436, eta2_H=0.001, eps2=0.006) | F=0.92 (p=0.4293)
+  Family Income (USD) (N=570): H=0.96 (p=0.9158, eta2_H=0.000, eps2=0.002) | F=0.13 (p=0.9703)
+
+  --- [Active Gamers n=608] Outcome: F5_Social ---
+  Sex: M=1.46 (0.59) vs F=1.30 (0.55) | U=53488, p=1.079e-05, r_rb=0.183, t=3.36, d=0.28
+  Faculty       (N=603): H=13.91 (p=0.007599, eta2_H=0.017, eps2=0.023) | F=3.40 (p=0.009168)
+  GPA Bracket   (N=579): H=2.12 (p=0.5486, eta2_H=0.000, eps2=0.004) | F=0.27 (p=0.8438)
+  Family Income (USD) (N=569): H=2.82 (p=0.5885, eta2_H=0.000, eps2=0.005) | F=0.48 (p=0.7526)
+
+  --- [Active Gamers n=608] Outcome: Total S1-S21 (Reference) ---
+  Sex: M=1.60 (0.48) vs F=1.45 (0.46) | U=54549, p=2.413e-05, r_rb=0.199, t=3.87, d=0.32
+  Faculty       (N=605): H=10.12 (p=0.03852, eta2_H=0.010, eps2=0.017) | F=3.58 (p=0.006732)
+  GPA Bracket   (N=580): H=2.69 (p=0.4417, eta2_H=0.000, eps2=0.005) | F=1.28 (p=0.2813)
+  Family Income (USD) (N=571): H=1.72 (p=0.7878, eta2_H=0.000, eps2=0.003) | F=0.70 (p=0.5895)
+
+=== 4. SPLIT-SAMPLE PSYCHOMETRIC VALIDATION (POLYCHORIC EFA + WLSMV CFA + BIFACTOR + INVARIANCE) ===
+--- Item-Level Descriptives (1=No, 2=Undecided, 3=Yes) ---
+  S1  (n=624): Yes= 42.6%, Und= 23.4%, No= 34.0% | M=2.09, SD=0.87
+  S2  (n=624): Yes= 29.5%, Und= 36.5%, No= 34.0% | M=1.96, SD=0.80
+  S3  (n=624): Yes= 19.7%, Und= 28.4%, No= 51.9% | M=1.68, SD=0.78
+  S4  (n=624): Yes= 11.1%, Und= 21.0%, No= 67.9% | M=1.43, SD=0.68
+  S5  (n=622): Yes= 16.7%, Und= 19.3%, No= 64.0% | M=1.53, SD=0.76
+  S6  (n=622): Yes= 16.7%, Und= 14.3%, No= 69.0% | M=1.48, SD=0.76
+  S7  (n=623): Yes= 10.4%, Und= 15.1%, No= 74.5% | M=1.36, SD=0.66
+  S8  (n=626): Yes= 16.6%, Und= 16.6%, No= 66.8% | M=1.50, SD=0.76
+  S9  (n=624): Yes= 15.4%, Und= 13.0%, No= 71.6% | M=1.44, SD=0.74
+  S10 (n=625): Yes= 15.5%, Und= 12.3%, No= 72.2% | M=1.43, SD=0.75
+  S11 (n=625): Yes= 11.7%, Und= 13.8%, No= 74.6% | M=1.37, SD=0.68
+  S12 (n=625): Yes= 10.9%, Und= 11.7%, No= 77.4% | M=1.33, SD=0.66
+  S13 (n=622): Yes= 11.7%, Und= 11.9%, No= 76.4% | M=1.35, SD=0.68
+  S14 (n=624): Yes= 27.4%, Und= 20.0%, No= 52.6% | M=1.75, SD=0.86
+  S15 (n=624): Yes=  9.8%, Und= 12.3%, No= 77.9% | M=1.32, SD=0.64
+  S16 (n=619): Yes= 20.5%, Und= 21.8%, No= 57.7% | M=1.63, SD=0.80
+  S17 (n=624): Yes= 15.4%, Und= 20.5%, No= 64.1% | M=1.51, SD=0.75
+  S18 (n=622): Yes= 12.5%, Und= 15.0%, No= 72.5% | M=1.40, SD=0.70
+  S19 (n=621): Yes=  9.5%, Und= 13.2%, No= 77.3% | M=1.32, SD=0.64
+  S20 (n=623): Yes= 10.4%, Und= 15.2%, No= 74.3% | M=1.36, SD=0.66
+  S21 (n=624): Yes= 11.7%, Und= 16.2%, No= 72.1% | M=1.40, SD=0.69
+
+Complete S1-S21 cases: N = 598 (EFA half n = 299, CFA half n = 299)
+Polychoric EFA half sampling adequacy: KMO = 0.774, Bartlett chi2(210) = 8005.7, p = 0, min_eig_raw=0.00914
+Polychoric Eigenvalues & Polychoric Parallel Analysis (first 7 components, n_iter=100):
+  Component 1: Observed_poly=12.849, PA_Mean=1.840, PA_95th=2.006
+  Component 2: Observed_poly=1.731, PA_Mean=1.675, PA_95th=1.774
+  Component 3: Observed_poly=1.209, PA_Mean=1.563, PA_95th=1.649
+  Component 4: Observed_poly=0.939, PA_Mean=1.471, PA_95th=1.546
+  Component 5: Observed_poly=0.652, PA_Mean=1.374, PA_95th=1.450
+  Component 6: Observed_poly=0.571, PA_Mean=1.297, PA_95th=1.356
+  Component 7: Observed_poly=0.486, PA_Mean=1.225, PA_95th=1.280
+  First polychoric eigenvalue explains 61.2% of variance (9.74/21 on Pearson vs 12.85/21 on polychoric).
+
+--- Polychoric EFA Half (n=299): PAF with Promax (kappa=4) on R_poly, 2-Factor Solution (max recon err=0.0000) ---
+  Item | F1 | F2 | h2
+  S 1  | -0.015 |  0.829 | 0.678
+  S 2  | -0.019 |  0.975 | 0.936
+  S 3  |  0.390 |  0.353 | 0.383
+  S 4  |  0.713 |  0.088 | 0.565
+  S 5  |  0.647 |  0.007 | 0.422
+  S 6  |  0.729 |  0.037 | 0.555
+  S 7  |  0.831 | -0.054 | 0.659
+  S 8  |  0.769 |  0.011 | 0.598
+  S 9  |  0.897 |  0.007 | 0.809
+  S10  |  0.841 | -0.009 | 0.702
+  S11  |  0.906 |  0.010 | 0.828
+  S12  |  0.942 | -0.040 | 0.860
+  S13  |  0.954 | -0.102 | 0.845
+  S14  |  0.523 |  0.146 | 0.355
+  S15  |  0.918 | -0.089 | 0.788
+  S16  |  0.710 |  0.098 | 0.568
+  S17  |  0.741 |  0.091 | 0.611
+  S18  |  0.864 |  0.036 | 0.772
+  S19  |  0.841 | -0.069 | 0.666
+  S20  |  0.914 | -0.038 | 0.810
+  S21  |  0.780 |  0.048 | 0.640
+  Factor Correlation Matrix (Phi):
+     1.000   0.389
+     0.389   1.000
+
+--- Polychoric EFA Half (n=299): PAF with Promax (kappa=4) on R_poly, 4-Factor Solution (max recon err=0.0000) ---
+  Item | F1 | F2 | F3 | F4 | h2
+  S 1  |  0.040 |  0.818 |  0.050 | -0.081 | 0.677
+  S 2  | -0.100 |  0.964 |  0.050 |  0.066 | 0.940
+  S 3  |  0.368 |  0.399 | -0.186 |  0.173 | 0.436
+  S 4  |  0.643 |  0.112 | -0.069 |  0.144 | 0.586
+  S 5  | -0.042 |  0.035 | -0.151 |  0.877 | 0.608
+  S 6  | -0.049 |  0.040 |  0.032 |  0.836 | 0.690
+  S 7  |  0.085 | -0.053 |  0.019 |  0.814 | 0.770
+  S 8  | -0.024 | -0.035 |  0.337 |  0.624 | 0.691
+  S 9  |  0.435 |  0.022 | -0.016 |  0.527 | 0.832
+  S10  |  0.465 | -0.002 |  0.038 |  0.393 | 0.704
+  S11  |  0.379 | -0.002 |  0.170 |  0.458 | 0.834
+  S12  |  0.883 | -0.020 | -0.038 |  0.115 | 0.893
+  S13  |  0.563 | -0.087 | -0.011 |  0.447 | 0.853
+  S14  | -0.121 |  0.029 |  0.998 | -0.027 | 0.842
+  S15  |  0.935 | -0.058 | -0.132 |  0.105 | 0.846
+  S16  |  0.388 |  0.021 |  0.581 | -0.060 | 0.726
+  S17  |  0.338 |  0.025 |  0.498 |  0.086 | 0.705
+  S18  |  0.885 |  0.019 |  0.192 | -0.139 | 0.849
+  S19  |  0.846 | -0.068 |  0.051 | -0.021 | 0.709
+  S20  |  0.845 | -0.021 | -0.024 |  0.113 | 0.839
+  S21  |  0.932 |  0.057 |  0.026 | -0.158 | 0.721
+  Factor Correlation Matrix (Phi):
+     1.000   0.356   0.663   0.801
+     0.356   1.000   0.327   0.341
+     0.663   0.327   1.000   0.577
+     0.801   0.341   0.577   1.000
+
+--- Polychoric EFA Half (n=299): PAF with Promax (kappa=4) on R_poly, 5-Factor Solution (max recon err=0.0000) ---
+  Item | F1 | F2 | F3 | F4 | F5 | h2
+  S 1  |  0.016 |  0.824 |  0.043 | -0.102 |  0.039 | 0.682
+  S 2  | -0.073 |  0.967 |  0.055 |  0.087 | -0.064 | 0.939
+  S 3  |  0.356 |  0.402 | -0.178 |  0.160 |  0.024 | 0.437
+  S 4  |  0.593 |  0.114 | -0.067 |  0.097 |  0.111 | 0.586
+  S 5  | -0.020 |  0.037 | -0.142 |  0.734 |  0.147 | 0.597
+  S 6  |  0.009 |  0.041 |  0.051 |  0.819 | -0.026 | 0.722
+  S 7  |  0.158 | -0.060 |  0.046 |  0.910 | -0.155 | 0.866
+  S 8  | -0.046 | -0.033 |  0.330 |  0.489 |  0.195 | 0.685
+  S 9  |  0.273 |  0.025 | -0.040 |  0.271 |  0.492 | 0.867
+  S10  |  0.219 | -0.002 | -0.007 |  0.046 |  0.697 | 0.819
+  S11  |  0.172 | -0.001 |  0.144 |  0.161 |  0.586 | 0.901
+  S12  |  0.845 | -0.020 | -0.028 |  0.108 |  0.055 | 0.896
+  S13  |  0.413 | -0.086 | -0.032 |  0.214 |  0.449 | 0.878
+  S14  | -0.134 |  0.030 |  0.974 | -0.034 |  0.044 | 0.827
+  S15  |  0.907 | -0.058 | -0.120 |  0.109 |  0.032 | 0.852
+  S16  |  0.434 |  0.018 |  0.616 |  0.046 | -0.180 | 0.766
+  S17  |  0.274 |  0.025 |  0.492 |  0.021 |  0.153 | 0.706
+  S18  |  0.777 |  0.020 |  0.186 | -0.197 |  0.188 | 0.852
+  S19  |  0.908 | -0.072 |  0.072 |  0.086 | -0.183 | 0.751
+  S20  |  0.804 | -0.020 | -0.015 |  0.097 |  0.069 | 0.840
+  S21  |  0.896 |  0.057 |  0.036 | -0.107 | -0.017 | 0.723
+  Factor Correlation Matrix (Phi):
+     1.000   0.360   0.650   0.754   0.756
+     0.360   1.000   0.332   0.333   0.332
+     0.650   0.332   1.000   0.535   0.569
+     0.754   0.333   0.535   1.000   0.721
+     0.756   0.332   0.569   0.721   1.000
+
+  Model B (4-Factor Polychoric-EFA-Derived Structure): {'F1': ['S4', 'S10', 'S12', 'S13', 'S15', 'S18', 'S19', 'S20', 'S21'], 'F2': ['S1', 'S2', 'S3'], 'F3': ['S14', 'S16', 'S17'], 'F4': ['S5', 'S6', 'S7', 'S8', 'S9', 'S11']}
+
+--- Primary CFA Half (n=299): Analytical Influence-Function Polychoric DWLS / WLSMV ---
+  Analytical Polychoric & Gamma Diagnostics: min_eig_R=0.01215, pd_adjusted=False, Gamma_rank=210/210, zero_cell_pairs=0/210, cells<5=3.1%, min_cell=2
+
+  Model A (5-Factor Theoretical) [Analytical WLSMV]: converged=True, min_psi=0.0396
+    T_DWLS=359.98, chi2_WLSMV(179)=505.99 (p=5.543e-33), CFI=0.952, TLI=0.944, SRMR_poly=0.078, RMSEA=0.078 (95% CI [0.069, 0.088])
+    Model A Subscale Reliability (alpha / ordinal omega / Green-Yang categorical omega_cat):
+      F1_Emotional   : alpha=0.710, omega_ord=0.802, omega_cat=0.693
+      F2_Physical    : alpha=0.776, omega_ord=0.873, omega_cat=0.788
+      F3_Academic    : alpha=0.906, omega_ord=0.962, omega_cat=0.913
+      F4_Control     : alpha=0.813, omega_ord=0.902, omega_cat=0.826
+      F5_Social      : alpha=0.818, omega_ord=0.920, omega_cat=0.843
+
+  Model A-18 (5-Factor Excl. S3, S4, S8) [Analytical WLSMV]: converged=True, min_psi=0.1254
+    T_DWLS=157.99, chi2_WLSMV(125)=273.06 (p=4.758e-13), CFI=0.976, TLI=0.971, SRMR_poly=0.060, RMSEA=0.063 (95% CI [0.051, 0.075])
+
+  Model B (4-Factor Polychoric-EFA) [Analytical WLSMV]: converged=True, min_psi=0.1155
+    T_DWLS=297.74, chi2_WLSMV(183)=418.94 (p=1.521e-20), CFI=0.966, TLI=0.961, SRMR_poly=0.071, RMSEA=0.066 (95% CI [0.056, 0.076])
+
+  Model C (1-Factor Unidimensional) [Analytical WLSMV]: converged=True, min_psi=0.1692
+    T_DWLS=573.52, chi2_WLSMV(189)=677.30 (p=3.539e-56), CFI=0.929, TLI=0.921, SRMR_poly=0.095, RMSEA=0.093 (95% CI [0.084, 0.102])
+
+  Model D (Bifactor: General + 5 Specific) [Analytical WLSMV]: converged=True, min_psi=0.0200
+    T_DWLS=160.71, chi2_WLSMV(168)=267.99 (p=1.466e-06), CFI=0.985, TLI=0.982, SRMR_poly=0.057, RMSEA=0.045 (95% CI [0.032, 0.056])
+    Bifactor Indices (Rodriguez et al., 2016): omega_total=0.978, omega_H=0.925, ECV=0.744, PUC=0.833
+      omega_HS (F1_Emotional): 0.480
+      omega_HS (F2_Physical): 0.182
+      omega_HS (F3_Academic): 0.069
+      omega_HS (F4_Control): 0.186
+      omega_HS (F5_Social): 0.184
+
+  HTMT Discriminant Validity Matrix (CFA Half R_poly, max HTMT = 0.916):
+    F1_Emotional  : 1.000  0.571  0.596  0.697  0.621
+    F2_Physical   : 0.571  1.000  0.916  0.744  0.797
+    F3_Academic   : 0.596  0.916  1.000  0.874  0.842
+    F4_Control    : 0.697  0.744  0.874  1.000  0.801
+    F5_Social     : 0.621  0.797  0.842  0.801  1.000
+  Model A WLSMV Latent Factor Correlations (Phi):
+    F1_Emotional  : 1.000  0.652  0.680  0.702  0.691
+    F2_Physical   : 0.652  1.000  0.895  0.756  0.800
+    F3_Academic   : 0.680  0.895  1.000  0.863  0.857
+    F4_Control    : 0.702  0.756  0.863  1.000  0.832
+    F5_Social     : 0.691  0.800  0.857  0.832  1.000
+
+  Criterion Validity (Spearman rho of 5 Subscales with Gaming, Internet, GPA):
+    F1_Emotional  : gaming r=0.242 (p=2.475e-09), internet r=0.151 (p=0.0001734), gpa r=-0.008 (p=0.8497)
+    F2_Physical   : gaming r=0.140 (p=0.0006637), internet r=0.098 (p=0.0154), gpa r=0.001 (p=0.9862)
+    F3_Academic   : gaming r=0.286 (p=1.389e-12), internet r=0.192 (p=1.726e-06), gpa r=-0.084 (p=0.03905)
+    F4_Control    : gaming r=0.225 (p=3.432e-08), internet r=0.172 (p=1.775e-05), gpa r=-0.055 (p=0.1805)
+    F5_Social     : gaming r=0.207 (p=3.83e-07), internet r=0.122 (p=0.002441), gpa r=-0.024 (p=0.5518)
+
+--- Secondary ML Sensitivity CFA (Holdout n=299) with AIC & BIC ---
+  Model A (5-Factor Theoretical) [ML]: chi2(179)=646.75, CFI=0.862, TLI=0.838, SRMR=0.079, RMSEA=0.094, AIC=14952.8, BIC=15145.3
+  Model A-18 (5-Factor Excl. S3, S4, S8) [ML]: chi2(125)=379.66, CFI=0.913, TLI=0.893, SRMR=0.058, RMSEA=0.083, AIC=12661.9, BIC=12832.1
+  Model B (4-Factor Polychoric-EFA) [ML]: chi2(183)=619.24, CFI=0.872, TLI=0.853, SRMR=0.073, RMSEA=0.089, AIC=14917.3, BIC=15094.9
+  Model C (1-Factor Unidimensional) [ML]: chi2(189)=921.81, CFI=0.784, TLI=0.760, SRMR=0.081, RMSEA=0.114, AIC=15208.8, BIC=15364.2
+  Model D (Bifactor: General + 5 Specific) [ML]: chi2(168)=398.75, CFI=0.932, TLI=0.915, SRMR=0.051, RMSEA=0.068, AIC=14726.0, BIC=14959.1
+
+--- Psychometric Sensitivity Suite ---
+  Full-sample (N=598) WLSMV Model A: CFI=0.947, TLI=0.938, RMSEA=0.084, SRMR=0.069
+  Full-sample (N=598) WLSMV Model A-18: CFI=0.980, TLI=0.975, RMSEA=0.060, SRMR=0.047
+  Active-gamer (N=580) WLSMV Model A: CFI=0.945, TLI=0.936, RMSEA=0.084, SRMR=0.070
+  10-Repeat Holdout WLSMV Stability (seeds 2026-2035): Model A CFI=[0.941, 0.969] (med=0.955), RMSEA=[0.071, 0.090] | Model A-18 CFI=[0.976, 0.988]
+  Binary Tetrachoric Sensitivity (Yes vs Undecided/No, n=299): Model A WLSMV CFI=0.950, RMSEA=0.050, SRMR=0.100 | Model A-18 CFI=0.964, RMSEA=0.048
+  Multi-Group Sex Invariance [Model A, F=337, M=261]:
+    Configural chi2(358)=1016.78, CFI=0.954, TLI=0.946, RMSEA=0.056, SRMR=0.076
+    Metric     chi2(374)=830.93, CFI=0.968, TLI=0.964, RMSEA=0.045, SRMR=0.078 (dCFI=+0.0142, dRMSEA=-0.0103)
+    Scalar     chi2(390)=1032.09, CFI=0.955, TLI=0.951, RMSEA=0.053, SRMR=0.076 (dCFI=-0.0130, dRMSEA=+0.0073, max|dtau|=0.582)
+    Latent Male-Female Mean Diffs (alpha_M, SD units): {'F1_Emotional': 0.2711036566706672, 'F2_Physical': 0.29342082642604916, 'F3_Academic': 0.4061876598964366, 'F4_Control': 0.21029245292152635, 'F5_Social': 0.29830240265111324}
+  Multi-Group Sex Invariance [Model A-18]:
+    Configural CFI=0.981, RMSEA=0.040 -> Metric CFI=0.987, RMSEA=0.033 -> Scalar CFI=0.982, RMSEA=0.038 (dCFI=-0.0050)
+
+=== 5. PREDICTIVE, ORDINAL, SUBSCALE OLS & IMPUTATION ANALYSES ===
+
+--- Missing-Data Audit (Analytic Completers vs. Excluded Cases) ---
+  sex_male          : Included (n=536, M=0.45) vs Excluded (n=90, M=0.39), p=0.2983
+  age_group         : Included (n=535, M=1.90) vs Excluded (n=89, M=1.80), p=0.0350
+  gpa_ord           : Included (n=536, M=3.08) vs Excluded (n=62, M=2.97), p=0.1863
+  daily_gaming_ord  : Included (n=536, M=1.12) vs Excluded (n=55, M=1.09), p=0.8395
+  sub_F3_Academic   : Included (n=536, M=1.39) vs Excluded (n=90, M=1.37), p=0.9047
+  sub_F4_Control    : Included (n=535, M=1.53) vs Excluded (n=90, M=1.45), p=0.2817
+
+--- Model 1 (Primary): Firth Penalized Logistic Regression (>=3 h/day, No Internet Confounder; N=536, events=43, EPV=7.17) ---
+  Firth Fit: LL=-136.49, McFadden R2=0.088, Nagelkerke R2=0.113, AUC=0.725 (95% CI [0.638, 0.802]), Brier=0.0691, CalInt=0.01, CalSlope=1.04
+    const                   : B= -3.290, SE=1.046, LR-p=1.0000, OR= 0.04, Prof95%CI=[0.00, 0.29]
+    sex_male                : B=  1.124, SE=0.351, LR-p=0.0010, OR= 3.08, Prof95%CI=[1.56, 6.39]
+    gpa_ord                 : B= -0.333, SE=0.234, LR-p=0.1627, OR= 0.72, Prof95%CI=[0.45, 1.15]
+    income_usd              : B=  0.154, SE=0.134, LR-p=0.2507, OR= 1.17, Prof95%CI=[0.90, 1.54]
+    cafe_any                : B= -0.283, SE=0.322, LR-p=0.3843, OR= 0.75, Prof95%CI=[0.40, 1.43]
+    mot_entertainment_top2  : B=  0.905, SE=0.435, LR-p=0.0261, OR= 2.47, Prof95%CI=[1.11, 6.43]
+    mot_stress_relief_top2  : B=  0.316, SE=0.324, LR-p=0.3318, OR= 1.37, Prof95%CI=[0.73, 2.64]
+
+  [Sensitivity 1a] Active-Gamer Firth (>=3h, n=525, events=43): AUC=0.721, sex_male OR=3.09 (p=0.0009)
+  [Sensitivity 1b] Firth + daily_internet_ord (part-whole confounder check, N=527, events=42): AUC=0.864, Nagelkerke R2=0.329, internet OR=3.32 (p=2.523e-13), sex_male OR=2.21 (p=0.0357)
+
+--- Model 2: 3-Level Ordinal Logistic Regression (0-2h / 3-5h / >=6h) & Proportional-Odds Test ---
+  3-Level Ordinal Logit (N=536): LL=-160.35, Pseudo-R2=0.079 | Proportional-Odds Test (vs MNLogit): LR chi2(6)=8.80, p=0.1852
+    sex_male                : B=  1.178, p=0.0012, Proportional OR= 3.25, 95%CI=[1.59, 6.61]
+    gpa_ord                 : B= -0.364, p=0.1331, Proportional OR= 0.69, 95%CI=[0.43, 1.12]
+    income_usd              : B=  0.156, p=0.2586, Proportional OR= 1.17, 95%CI=[0.89, 1.53]
+    cafe_any                : B= -0.307, p=0.3514, Proportional OR= 0.74, 95%CI=[0.39, 1.40]
+    mot_entertainment_top2  : B=  0.993, p=0.0302, Proportional OR= 2.70, 95%CI=[1.10, 6.63]
+    mot_stress_relief_top2  : B=  0.353, p=0.2897, Proportional OR= 1.42, 95%CI=[0.74, 2.73]
+
+--- Model 3A (Primary): HC3 OLS on Bifactor-Aligned Outcomes (N=510) ---
+  Complete-case N for all OLS regressions: 510
+
+  Primary neg_conseq_mean (N=510): B1 R2=0.029 -> B2 dR2=0.022 (p=0.01947) -> B3 dR2=0.062 (p=5.302e-09) | Full R2=0.113, Adj R2=0.099, HC3 F=6.84 (p=1.493e-08), Class F=8.02
+    sex_male                : B=  0.099, SE_HC3=0.046, beta= 0.096, t=  2.15, p=0.0318
+    cafe_any                : B= -0.119, SE_HC3=0.047, beta=-0.115, t= -2.53, p=0.0114
+    mot_social_top2         : B=  0.192, SE_HC3=0.108, beta= 0.089, t=  1.78, p=0.0747
+    daily_gaming_ord        : B=  0.298, SE_HC3=0.060, beta= 0.258, t=  5.00, p=0.0000
+
+  Primary neg_conseq_notime (N=510): B1 R2=0.031 -> B2 dR2=0.024 (p=0.01469) -> B3 dR2=0.051 (p=1.28e-07) | Full R2=0.106, Adj R2=0.092, HC3 F=6.49 (p=4.661e-08), Class F=7.42
+    sex_male                : B=  0.102, SE_HC3=0.046, beta= 0.100, t=  2.22, p=0.0262
+    income_usd              : B= -0.032, SE_HC3=0.018, beta=-0.075, t= -1.73, p=0.0835
+    cafe_any                : B= -0.126, SE_HC3=0.047, beta=-0.122, t= -2.68, p=0.0074
+    mot_social_top2         : B=  0.190, SE_HC3=0.108, beta= 0.087, t=  1.75, p=0.0798
+    daily_gaming_ord        : B=  0.270, SE_HC3=0.059, beta= 0.234, t=  4.57, p=0.0000
+
+  Primary sub_F1_Emotional_18 (N=510): B1 R2=0.011 -> B2 dR2=0.058 (p=3.821e-06) -> B3 dR2=0.021 (p=0.0006899) | Full R2=0.090, Adj R2=0.076, HC3 F=6.83 (p=1.587e-08), Class F=6.22
+    cafe_any                : B=  0.103, SE_HC3=0.067, beta= 0.068, t=  1.54, p=0.1232
+    mot_entertainment_top2  : B=  0.329, SE_HC3=0.074, beta= 0.203, t=  4.43, p=0.0000
+    mot_stress_relief_top2  : B=  0.108, SE_HC3=0.066, beta= 0.072, t=  1.63, p=0.1027
+    mot_social_top2         : B=  0.316, SE_HC3=0.127, beta= 0.099, t=  2.49, p=0.0127
+    daily_gaming_ord        : B=  0.256, SE_HC3=0.071, beta= 0.150, t=  3.59, p=0.0003
+
+  Primary fs_General (N=510): B1 R2=0.030 -> B2 dR2=0.029 (p=0.004034) -> B3 dR2=0.088 (p=2.093e-12) | Full R2=0.147, Adj R2=0.134, HC3 F=8.74 (p=3.297e-11), Class F=10.82
+    sex_male                : B=  0.192, SE_HC3=0.090, beta= 0.094, t=  2.13, p=0.0330
+    income_usd              : B= -0.053, SE_HC3=0.035, beta=-0.063, t= -1.48, p=0.1377
+    cafe_any                : B= -0.272, SE_HC3=0.092, beta=-0.132, t= -2.95, p=0.0031
+    mot_social_top2         : B=  0.427, SE_HC3=0.211, beta= 0.099, t=  2.02, p=0.0434
+    daily_gaming_ord        : B=  0.707, SE_HC3=0.119, beta= 0.307, t=  5.96, p=0.0000
+
+  Primary fs_Emotional (N=510): B1 R2=0.013 -> B2 dR2=0.049 (p=4.251e-05) -> B3 dR2=0.008 (p=0.04208) | Full R2=0.069, Adj R2=0.054, HC3 F=6.44 (p=5.573e-08), Class F=4.64
+    sex_male                : B=  0.135, SE_HC3=0.092, beta= 0.068, t=  1.47, p=0.1416
+    mot_entertainment_top2  : B=  0.419, SE_HC3=0.097, beta= 0.197, t=  4.30, p=0.0000
+    daily_gaming_ord        : B=  0.203, SE_HC3=0.066, beta= 0.091, t=  3.05, p=0.0023
+
+--- Model 3B: Gaming Duration Coding Sensitivity (Binary >=3h & Categorical Dummies) ---
+  neg_conseq_mean     : Bin >=3h beta=0.231 (p=0.0000) | Cat 3-5h B=0.319 (p=0.0001), >=6h B=0.805 (p=0.0000)
+  neg_conseq_notime   : Bin >=3h beta=0.199 (p=0.0000) | Cat 3-5h B=0.253 (p=0.0042), >=6h B=0.767 (p=0.0000)
+  sub_F1_Emotional_18 : Bin >=3h beta=0.177 (p=0.0000) | Cat 3-5h B=0.479 (p=0.0002), >=6h B=0.519 (p=0.0040)
+
+--- Model 3C: Complete-Ranker Motivation Sensitivity (Avoiding Unranked->0 Ambiguity) ---
+  Firth (ranked >=1 motive, n=507): sex OR=3.36 (p=0.0005), ent OR=2.38 (p=0.0481)
+  Firth (exact rankers, n=388): sex OR=3.28 (p=0.0012), ent OR=1.62 (p=0.3401)
+
+--- Model 3D (Exploratory Supplement): Hierarchical OLS Across 5 Correlated Subscales ---
+
+  Subscale sub_F1_Emotional (N=510): B1 R2=0.015 -> B2 dR2=0.048 (p=4.818e-05) -> B3 dR2=0.046 (p=4.706e-07) | Full R2=0.109, Adj R2=0.095, HC3 F=6.91 (p=1.217e-08), Class F=7.68
+    sex_male                : B=  0.089, SE_HC3=0.053, beta= 0.076, t=  1.69, p=0.0916
+    mot_entertainment_top2  : B=  0.216, SE_HC3=0.057, beta= 0.173, t=  3.79, p=0.0001
+    mot_stress_relief_top2  : B=  0.084, SE_HC3=0.050, beta= 0.072, t=  1.68, p=0.0936
+    mot_social_top2         : B=  0.302, SE_HC3=0.112, beta= 0.122, t=  2.70, p=0.0070
+    daily_gaming_ord        : B=  0.292, SE_HC3=0.062, beta= 0.222, t=  4.68, p=0.0000
+
+  Subscale sub_F2_Physical (N=510): B1 R2=0.024 -> B2 dR2=0.010 (p=0.2495) -> B3 dR2=0.024 (p=0.0004005) | Full R2=0.059, Adj R2=0.044, HC3 F=3.11 (p=0.001945), Class F=3.89
+    sex_male                : B=  0.095, SE_HC3=0.053, beta= 0.082, t=  1.80, p=0.0724
+    income_usd              : B= -0.048, SE_HC3=0.021, beta=-0.101, t= -2.28, p=0.0226
+    cafe_any                : B= -0.106, SE_HC3=0.054, beta=-0.091, t= -1.98, p=0.0479
+    daily_gaming_ord        : B=  0.208, SE_HC3=0.068, beta= 0.159, t=  3.05, p=0.0023
+
+  Subscale sub_F3_Academic (N=510): B1 R2=0.041 -> B2 dR2=0.027 (p=0.006355) -> B3 dR2=0.081 (p=1.481e-11) | Full R2=0.149, Adj R2=0.135, HC3 F=8.50 (p=7.158e-11), Class F=10.94
+    sex_male                : B=  0.129, SE_HC3=0.054, beta= 0.107, t=  2.39, p=0.0167
+    cafe_any                : B= -0.162, SE_HC3=0.055, beta=-0.133, t= -2.96, p=0.0031
+    mot_social_top2         : B=  0.175, SE_HC3=0.119, beta= 0.068, t=  1.47, p=0.1406
+    daily_gaming_ord        : B=  0.402, SE_HC3=0.075, beta= 0.294, t=  5.33, p=0.0000
+
+  Subscale sub_F4_Control (N=510): B1 R2=0.014 -> B2 dR2=0.018 (p=0.05802) -> B3 dR2=0.046 (p=8.28e-07) | Full R2=0.077, Adj R2=0.062, HC3 F=4.86 (p=8.592e-06), Class F=5.24
+    mot_social_top2         : B=  0.220, SE_HC3=0.124, beta= 0.089, t=  1.78, p=0.0752
+    daily_gaming_ord        : B=  0.292, SE_HC3=0.063, beta= 0.221, t=  4.61, p=0.0000
+
+  Subscale sub_F5_Social (N=510): B1 R2=0.017 -> B2 dR2=0.033 (p=0.001707) -> B3 dR2=0.037 (p=8.635e-06) | Full R2=0.087, Adj R2=0.073, HC3 F=4.58 (p=2.095e-05), Class F=6.00
+    sex_male                : B=  0.100, SE_HC3=0.052, beta= 0.087, t=  1.91, p=0.0561
+    cafe_any                : B= -0.137, SE_HC3=0.053, beta=-0.119, t= -2.62, p=0.0089
+    mot_social_top2         : B=  0.319, SE_HC3=0.148, beta= 0.132, t=  2.16, p=0.0306
+    daily_gaming_ord        : B=  0.256, SE_HC3=0.072, beta= 0.198, t=  3.56, p=0.0004
+
+  OLS Sensitivity Checks (Active Gamers, Model A-18 Trimmed F1/F2, +Internet & VIF):
+    Max VIF with internet included: 1.20 (daily_internet_ord=1.20, daily_gaming_ord=1.19)
+    Model A-18 F1_18 R2=0.090 (beta_g=0.150), F2_18 R2=0.054 (beta_g=0.127)
+
+--- Multiple Imputation Sensitivity (MICE m = 20, N = 626, Rubin's Rules) ---
+  MI Firth (>=3h) sex_male                : OR=2.95 [1.56, 5.56], p=0.0009
+  MI Firth (>=3h) gpa_ord                 : OR=0.62 [0.39, 0.98], p=0.0408
+  MI Firth (>=3h) income_usd              : OR=1.14 [0.88, 1.47], p=0.3333
+  MI Firth (>=3h) cafe_any                : OR=0.84 [0.46, 1.52], p=0.5603
+  MI Firth (>=3h) mot_entertainment_top2  : OR=2.09 [0.93, 4.74], p=0.0760
+  MI Firth (>=3h) mot_stress_relief_top2  : OR=1.22 [0.67, 2.21], p=0.5156
+  MI OLS neg_conseq_mean      daily_gaming_ord: B=0.271, SE=0.058, p=0.0000
+  MI OLS neg_conseq_notime    daily_gaming_ord: B=0.245, SE=0.056, p=0.0000
+  MI OLS sub_F1_Emotional_18  daily_gaming_ord: B=0.230, SE=0.063, p=0.0003
+  MI OLS sub_F1_Emotional     daily_gaming_ord: B=0.263, SE=0.059, p=0.0000
+  MI OLS sub_F2_Physical      daily_gaming_ord: B=0.199, SE=0.059, p=0.0007
+  MI OLS sub_F3_Academic      daily_gaming_ord: B=0.366, SE=0.073, p=0.0000
+  MI OLS sub_F4_Control       daily_gaming_ord: B=0.259, SE=0.064, p=0.0000
+  MI OLS sub_F5_Social        daily_gaming_ord: B=0.232, SE=0.067, p=0.0006
